@@ -24,6 +24,14 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - run: uv run --no-project --with 'jsonschema==4.25.1' --with 'pyyaml==6.0.2' python .github/scripts/check-manifests.py
 
+  skill-descriptions:
+    name: skill の大きさと description の重なり
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv run --no-project --with 'pyyaml==6.0.2' python .github/scripts/check-skill-descriptions.py
+
   commit-authors:
     name: commit の author/committer メール
     if: github.event_name == 'pull_request'
