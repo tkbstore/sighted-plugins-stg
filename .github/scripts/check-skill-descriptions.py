@@ -15,9 +15,13 @@
 - 日本語は、端の助詞を落として 4 文字以上の共通部分、英語は機能語以外が 2 語以上続く共通部分を重なりとする。
 
 既知の重なり（KNOWN）は、人が判断するまで CI を止めないための一覧。判断が済んだら消す。
-KNOWN にあるのに当たらなくなった項目もエラーにする（一覧が古くならないように）。
+KNOWN にあるのに、どのプラグインでも当たらなくなった項目もエラーにする（一覧が古くならないように）。
+KNOWN はプラグインの名前を持たない（stg から prod へ移したあと、prod のクローンにもそのまま当てるため）。
+
+使い方: python check-skill-descriptions.py [--root リポジトリの根]（既定はこのスクリプトのあるリポジトリ）
 """
 
+import argparse
 import itertools
 import pathlib
 import re
@@ -26,7 +30,6 @@ import sys
 import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-PLUGINS = ROOT / "plugins"
 
 MAX_BODY_LINES = 500  # 未満であること
 MAX_DESCRIPTION_CHARS = 1024
@@ -46,22 +49,42 @@ BOILERPLATE = [
     r"\bUse (when|before|for)\b",
     r"\bincluding\b",
 ]
-EN_STOPWORDS = set("a an the and or to of in on for with any is are it its you your what how when before s".split())
+EN_STOPWORDS = {
+    "a",
+    "an",
+    "the",
+    "and",
+    "or",
+    "to",
+    "of",
+    "in",
+    "on",
+    "for",
+    "with",
+    "any",
+    "is",
+    "are",
+    "it",
+    "its",
+    "you",
+    "your",
+    "what",
+    "how",
+    "when",
+    "before",
+    "s",
+}
 EDGE_PARTICLES = "のをがにでとはもや"
 SEP = "\x00"
 
 UNDECIDED = "#24 1-2 で判断"
-# (プラグイン, skill, skill, 言葉) → 扱い。判断が済んだら消す
+# (skill, skill, 言葉) → 扱い。判断が済んだら消す
 KNOWN = {
-    (plugin, a, b, word): UNDECIDED
-    for plugin in ("sighted-stg", "sighted-stg-codex")
-    for a, b, word in (
-        ("sighted-aeo-content-plan", "sighted-aeo-measure", "計測結果"),
-        ("sighted-aeo-content-plan", "sighted-analysis", "計測結果"),
-        ("sighted-aeo-measure", "sighted-analysis", "計測結果"),
-        ("sighted-aeo-measure", "sighted-deliverable-check", "レポート"),
-        ("sighted-analysis", "sighted-setup", "mcp tool"),
-    )
+    ("sighted-aeo-content-plan", "sighted-aeo-measure", "計測結果"): UNDECIDED,
+    ("sighted-aeo-content-plan", "sighted-analysis", "計測結果"): UNDECIDED,
+    ("sighted-aeo-measure", "sighted-analysis", "計測結果"): UNDECIDED,
+    ("sighted-aeo-measure", "sighted-deliverable-check", "レポート"): UNDECIDED,
+    ("sighted-analysis", "sighted-setup", "mcp tool"): UNDECIDED,
 }
 
 errors = []
@@ -69,6 +92,11 @@ errors = []
 
 def error(path, message):
     errors.append((path.relative_to(ROOT), message))
+
+
+def set_root(root):
+    global ROOT
+    ROOT = root
 
 
 def read_skill(path):
@@ -168,7 +196,7 @@ def check_plugin(plugin_dir):
     hits = set()
     for a, b in itertools.combinations(sorted(names), 2):
         for word in sorted(common_ja(texts[a], texts[b]) | common_en(texts[a], texts[b])):
-            key = (plugin_dir.name, a, b, word)
+            key = (a, b, word)
             hits.add(key)
             if key in KNOWN:
                 print(f"既知の重なり（{KNOWN[key]}）: {plugin_dir.name} の {a} と {b}: 「{word}」")
@@ -178,15 +206,19 @@ def check_plugin(plugin_dir):
 
 
 def main():
-    plugin_dirs = sorted(p for p in PLUGINS.iterdir() if (p / "skills").is_dir())
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--root", type=pathlib.Path, default=ROOT, help="検査するリポジトリの根")
+    set_root(parser.parse_args().root.resolve())
+    plugins = ROOT / "plugins"
+    plugin_dirs = sorted(p for p in plugins.iterdir() if (p / "skills").is_dir()) if plugins.is_dir() else []
     if not plugin_dirs:
-        print(f"::error::{PLUGINS.relative_to(ROOT)} に skills/ を持つプラグインがありません")
+        print(f"::error::{plugins} に skills/ を持つプラグインがありません")
         sys.exit(1)
     hits = set()
     for plugin_dir in plugin_dirs:
         hits |= check_plugin(plugin_dir)
-    for plugin, a, b, word in sorted(set(KNOWN) - hits):
-        error(PLUGINS / plugin, f"KNOWN の「{word}」（{a} と {b}）はもう当たりません。KNOWN から消してください")
+    for a, b, word in sorted(set(KNOWN) - hits):
+        error(plugins, f"KNOWN の「{word}」（{a} と {b}）はもう当たりません。KNOWN から消してください")
     if errors:
         for path, message in errors:
             print(f"::error file={path}::{message}")
