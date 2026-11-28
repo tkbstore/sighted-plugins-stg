@@ -26,4 +26,6 @@ to = "https://sighted-aeo.com"
 from = "接続先は Sighted の**ステージング環境（stg）**。見えるのは stg のアカウントのデータだけ。"
 to = "接続先は Sighted の**本番環境**。見えるのは接続したアカウントのデータだけ。"
 
-# TODO: プラグインの名前 `sighted-stg` → prod の名前 の置き換えを足す（書き方を人が決める。#25）
+[[replace]]
+from = "sighted-stg"
+to = "sighted"
