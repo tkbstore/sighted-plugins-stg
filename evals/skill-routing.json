@@ -68,16 +68,16 @@
       "query": "AI に「京都 ホームページ制作 おすすめ」みたいに聞かれたとき、うちが出なくて競合ばっかり出てる質問を洗い出して",
       "expected_skill": "sighted-aeo-measure",
       "also_ok": [],
-      "allowed_tools": ["list_workspaces", "list_queries", "get_query_results", "get_query_trends"],
-      "note": "measure の中心の使いどころ。「AEO」「計測結果」という言葉を使わない"
+      "allowed_tools": ["list_workspaces", "list_platforms", "list_queries", "get_query_results", "get_query_trends"],
+      "note": "measure の中心の使いどころ。「AEO」「計測結果」という言葉を使わない。どの AI エンジンで出ていないかを見るため list_platforms は許す（2026-11-29 の試運転で 0.1.10・0.1.11 とも呼んだ）"
     },
     {
       "id": "measure-month-over-month",
       "query": "先月と今月で、ChatGPT の回答にうちの社名が出た回数って増えた？減った？",
       "expected_skill": "sighted-aeo-measure",
       "also_ok": [],
-      "allowed_tools": ["list_workspaces", "list_queries", "get_query_results", "get_query_trends"],
-      "note": "前月との比較。analysis も「AEO の計測結果」を使いどころに書いている（#24 1-2 の重なり）"
+      "allowed_tools": ["list_workspaces", "list_platforms", "list_queries", "get_query_results", "get_query_trends"],
+      "note": "前月との比較。analysis も「AEO の計測結果」を使いどころに書いている（#24 1-2 の重なり）。質問が ChatGPT を名指ししているので list_platforms は許す"
     },
     {
       "id": "measure-vague-results",
