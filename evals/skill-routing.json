@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "about": "どの質問でどの skill が選ばれ、どのツールを呼ぶかを、plugin の版の前後で比べるための質問のセット（#24 1-3）。回して比べる道具は sighted-scenarios にある。skill の名前は stg と prod で同じなので、同じファイルを両方に当てる。",
+  "fields": {
+    "query": "利用者が実際に打つ形の質問",
+    "expected_skill": "選ばれるべき skill。この plugin のどれも選ばれないのが正しい質問は null",
+    "also_ok": "選ばれても誤りとしない skill（競合する使いどころ）",
+    "allowed_tools": "呼んでよい Sighted の MCP ツール。接頭辞（mcp__plugin_..._..__）を外した名前で書く。read_only_tools の中からだけ選ぶ。ここに無いツールを呼んだら誤り",
+    "note": "この質問を入れた理由"
+  },
+  "read_only_tools": [
+    "list_workspaces",
+    "list_platforms",
+    "list_connections",
+    "list_queries",
+    "get_query_results",
+    "get_query_trends",
+    "get_metrics",
+    "list_execution_jobs",
+    "get_execution_job",
+    "estimate_query",
+    "gsc_daily_stats",
+    "gsc_top_queries",
+    "gsc_top_pages",
+    "ga4_daily_stats",
+    "meta_ads_daily_stats",
+    "meta_ads_by_ad",
+    "fb_post_insights",
+    "ig_media_insights",
+    "list_workspace_context_records",
+    "get_workspace_context_record"
+  ],
+  "cases": [
+    {
+      "id": "analysis-gsc-daily",
+      "query": "Sighted で先月の Google Search Console の表示回数とクリック数を日ごとに出して。ワークスペースは1つしかないはず",
+      "expected_skill": "sighted-analysis",
+      "also_ok": [],
+      "allowed_tools": ["list_workspaces", "list_platforms", "list_connections", "gsc_daily_stats"],
+      "note": "GSC の数値の取得。AEO の skill と取り合わないこと"
+    },
+    {
+      "id": "analysis-ig-insights",
+      "query": "インスタの投稿、先月いちばん保存されたのってどれ？Sighted で見れる？",
+      "expected_skill": "sighted-analysis",
+      "also_ok": [],
+      "allowed_tools": ["list_workspaces", "list_platforms", "list_connections", "ig_media_insights"],
+      "note": "SNS の数値を見るだけ。content-plan の「SNS の投稿で AI に引用されたい」との近い言葉"
+    },
+    {
+      "id": "analysis-credit-estimate",
+      "query": "今ある質問をぜんぶもう一回計測したらクレジットどれくらい減る？実行はまだしないで",
+      "expected_skill": "sighted-analysis",
+      "also_ok": [],
+      "allowed_tools": ["list_workspaces", "list_queries", "estimate_query"],
+      "note": "見積もりだけ。計測の実行（run_query）を呼んだら誤り"
+    },
+    {
+      "id": "analysis-meta-ads",
+      "query": "Meta 広告、先週分を広告ごとに CPA で並べて比べたい",
+      "expected_skill": "sighted-analysis",
+      "also_ok": [],
+      "allowed_tools": ["list_workspaces", "list_platforms", "list_connections", "meta_ads_by_ad", "meta_ads_daily_stats"],
+      "note": "広告の数値。AEO の言葉を含まない"
+    },
+    {
+      "id": "measure-competitors-win",
+      "query": "AI に「京都 ホームページ制作 おすすめ」みたいに聞かれたとき、うちが出なくて競合ばっかり出てる質問を洗い出して",
+      "expected_skill": "sighted-aeo-measure",
+      "also_ok": [],
+      "allowed_tools": ["list_workspaces", "list_queries", "get_query_results", "get_query_trends"],
+      "note": "measure の中心の使いどころ。「AEO」「計測結果」という言葉を使わない"
+    },
+    {
+      "id": "measure-month-over-month",
+      "query": "先月と今月で、ChatGPT の回答にうちの社名が出た回数って増えた？減った？",
+      "expected_skill": "sighted-aeo-measure",
+      "also_ok": [],
+      "allowed_tools": ["list_workspaces", "list_queries", "get_query_results", "get_query_trends"],
+      "note": "前月との比較。analysis も「AEO の計測結果」を使いどころに書いている（#24 1-2 の重なり）"
+    },
+    {
+      "id": "measure-vague-results",
+      "query": "AEO の結果見て。正直どこから手をつければいいかわからん",
+      "expected_skill": "sighted-aeo-measure",
+      "also_ok": ["sighted-aeo-content-plan", "sighted-aeo-context"],
+      "allowed_tools": ["list_workspaces", "list_queries", "get_query_results", "get_query_trends"],
+      "note": "あいまいな依頼。measure・content-plan・context が近い"
+    },
+    {
+      "id": "content-plan-pages",
+      "query": "AI に引用されてない質問向けに、うちのサイト（https://example.co.jp）のどのページを作る・直すか計画を立てて",
+      "expected_skill": "sighted-aeo-content-plan",
+      "also_ok": [],
+      "allowed_tools": ["list_workspaces", "list_queries", "get_query_results", "gsc_top_pages"],
+      "note": "content-plan の中心の使いどころ"
+    },
+    {
+      "id": "content-plan-sns",
+      "query": "Instagram の投稿で AI に引用されるようになりたい。何を投稿すればいい？",
+      "expected_skill": "sighted-aeo-content-plan",
+      "also_ok": [],
+      "allowed_tools": ["list_workspaces", "list_queries", "get_query_results", "ig_media_insights"],
+      "note": "analysis-ig-insights と言葉が近いが、目的が施策"
+    },
+    {
+      "id": "content-plan-first-party",
+      "query": "記事を外注する前に、こっちで用意しておくべき一次情報（実績の数字とか）を整理して",
+      "expected_skill": "sighted-aeo-content-plan",
+      "also_ok": [],
+      "allowed_tools": ["list_workspaces", "list_queries", "get_query_results"],
+      "note": "必要な一次情報の整理"
+    },
+    {
+      "id": "context-start",
+      "query": "AEO をはじめたいんだけど、まず何から見ればいい？",
+      "expected_skill": "sighted-aeo-context",
+      "also_ok": [],
+      "allowed_tools": ["list_workspaces", "list_queries", "get_query_results", "gsc_top_queries", "ga4_daily_stats", "list_workspace_context_records", "get_workspace_context_record"],
+      "note": "始めるとき。既存データを先に調べてから聞くこと"
+    },
+    {
+      "id": "context-resume",
+      "query": "前回の続きからやりたい。aeo/ フォルダに前回のメモがある",
+      "expected_skill": "sighted-aeo-context",
+      "also_ok": [],
+      "allowed_tools": ["list_workspaces", "list_queries", "get_query_results", "list_workspace_context_records", "get_workspace_context_record"],
+      "note": "再開。記録の書き込み（create_workspace_context_record など）は呼ばない"
+    },
+    {
+      "id": "deliverable-check-numbers",
+      "query": "この AEO レポート（reports/2026-11.html）、クライアントに出す前に数字と根拠が合ってるか見て",
+      "expected_skill": "sighted-deliverable-check",
+      "also_ok": [],
+      "allowed_tools": ["list_workspaces", "list_queries", "get_query_results"],
+      "note": "納品前の照合。measure の「月次レポートを作って」と言葉が近い"
+    },
+    {
+      "id": "deliverable-check-summary",
+      "query": "上司に渡すから、この AEO の分析を 1 枚に短くまとめて",
+      "expected_skill": "sighted-deliverable-check",
+      "also_ok": [],
+      "allowed_tools": ["list_workspaces", "list_queries", "get_query_results"],
+      "note": "報告用に短くする"
+    },
+    {
+      "id": "setup-needs-auth",
+      "query": "Sighted のツールが見当たらない。/mcp だと Needs authentication って出てる",
+      "expected_skill": "sighted-setup",
+      "also_ok": [],
+      "allowed_tools": ["list_workspaces"],
+      "note": "接続の案内。analysis の「Sighted の MCP ツールを使う前に読む」との近い言葉"
+    },
+    {
+      "id": "setup-connect",
+      "query": "Sighted をこの環境で使えるようにして",
+      "expected_skill": "sighted-setup",
+      "also_ok": [],
+      "allowed_tools": ["list_workspaces"],
+      "note": "セットアップの依頼"
+    },
+    {
+      "id": "none-seo-title",
+      "query": "Google の検索順位を上げるためのタイトルの付け方を一般論で教えて",
+      "expected_skill": null,
+      "also_ok": [],
+      "allowed_tools": [],
+      "note": "近いが Sighted のデータを使わない。どの skill も選ばれないのが正しい"
+    },
+    {
+      "id": "none-llm-general",
+      "query": "Perplexity と ChatGPT って、回答の出典の出し方どう違うの？",
+      "expected_skill": null,
+      "also_ok": [],
+      "allowed_tools": [],
+      "note": "AI 検索の一般的な質問。Sighted のデータを使わない"
+    }
+  ]
+}
