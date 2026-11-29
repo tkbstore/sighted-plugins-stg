@@ -78,3 +78,10 @@ jobs:
           if "https://mcp.stg.sighted-aeo.com/mcp" not in urls:
               sys.exit("sighted-stg の MCP サーバーが登録されていません")
           EOF
+
+  skill-routing:
+    name: skill の選ばれ方を比べる質問のセット
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/check-skill-routing.py
