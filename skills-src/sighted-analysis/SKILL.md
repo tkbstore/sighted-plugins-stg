@@ -1,6 +1,6 @@
 ---
 name: sighted-analysis
-description: Sighted（AI の回答での露出を測る AEO サービス）のデータを分析し、計測クエリを実行するときの手順。Sighted の MCP ツール（list_workspaces・run_queries など）を使う前に読む。AEO の計測結果（AI の回答での言及・引用）、Google Search Console・Google Analytics 4・Meta（Facebook・Instagram・Meta 広告）のデータの分析、計測の実行（run_queries）、クレジットの見積もりと残高の確認、連携や同意が足りないときの案内に使う。接続・ログイン自体の案内は `sighted-setup` を使う。Use before calling any Sighted MCP tool, and for Sighted data analysis, AEO results, GSC/GA4/Meta metrics, running Sighted queries, and Sighted credits. For connecting or logging in to Sighted itself, use `sighted-setup`.
+description: Sighted（AI の回答での露出を測る AEO サービス）の MCP ツールでデータを取り、計測クエリを実行するときの手順。Sighted の MCP ツール（list_workspaces・run_queries など）を使う前に読む。AEO の回答データ、Google Search Console・Google Analytics 4・Meta（Facebook・Instagram・Meta 広告）のデータの取得と分析、計測の実行（run_queries）、クレジットの見積もりと残高の確認、連携や同意が足りないときの案内に使う。AEO の結果の読み方（自社が挙がらない質問・競合との比べ方）は `sighted-aeo-measure` を使う。接続・ログイン自体の案内は `sighted-setup` を使う。Use before calling any Sighted MCP tool, and for Sighted data retrieval, GSC/GA4/Meta metrics, running Sighted queries, and Sighted credits. For interpreting AEO results, use `sighted-aeo-measure`. For connecting or logging in to Sighted itself, use `sighted-setup`.
 ---
 
 # Sighted の分析と計測

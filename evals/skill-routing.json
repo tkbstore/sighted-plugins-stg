@@ -77,7 +77,7 @@
       "expected_skill": "sighted-aeo-measure",
       "also_ok": [],
       "allowed_tools": ["list_workspaces", "list_platforms", "list_queries", "get_query_results", "get_query_trends"],
-      "note": "前月との比較。analysis も「AEO の計測結果」を使いどころに書いている（#24 1-2 の重なり）。質問が ChatGPT を名指ししているので list_platforms は許す"
+      "note": "前月との比較。#24 1-2 の前は analysis も「AEO の計測結果」を使いどころに書いていた（直す前と後を比べる件）。質問が ChatGPT を名指ししているので list_platforms は許す"
     },
     {
       "id": "measure-vague-results",
