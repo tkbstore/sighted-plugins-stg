@@ -5,7 +5,11 @@
 sources = ["skills-src"]
 
 # 置き換えたあとに残っていたら止める語（大文字小文字を区別しない正規表現）
-leftover = "stg|ステージング|staging"
+# 後半の 4 つ（run_queries 以降）は、stg のサーバーにしか無い一括のクエリのツールの名前。
+# prod のサーバーはまだ旧名（run_query・create_query・preview_query_deletion・delete_query）で、
+# 改名（Sighted 本体 d9cee8c1、PR #529）が本番に出る日は未定。旧名を残す期間は無い。
+# 本番に配備された日に、この 4 つを外す（skill の旧名を prod に残したまま移すと、prod で呼べない名前になるため）。
+leftover = "stg|ステージング|staging|run_queries|create_queries|preview_delete_queries|delete_queries"
 
 # prod で版を上げるファイル（Claude 用と Codex 用。上げる前に両方の版が同じことを確かめる）
 version_files = [
