@@ -14,7 +14,7 @@
   - 別の skill へ振り向ける文（「〜は `sighted-setup` を使う」）。使いどころの主張ではないため
 - 日本語は、端の助詞を落として 4 文字以上の共通部分、英語は機能語以外が 2 語以上続く共通部分を重なりとする。
 
-既知の重なり（KNOWN）は、人が判断するまで CI を止めないための一覧。判断が済んだら消す。
+既知の重なり（KNOWN）は、人が判断して重なってよいとした言葉と、その理由の一覧。理由が無くなったら消す。
 KNOWN にあるのに、どのプラグインでも当たらなくなった項目もエラーにする（一覧が古くならないように）。
 KNOWN はプラグインの名前を持たない（stg から prod へ移したあと、prod のクローンにもそのまま当てるため）。
 
@@ -77,14 +77,14 @@ EN_STOPWORDS = {
 EDGE_PARTICLES = "のをがにでとはもや"
 SEP = "\x00"
 
-UNDECIDED = "#24 1-2 で判断"
-# (skill, skill, 言葉) → 扱い。判断が済んだら消す
+# (skill, skill, 言葉) → 重なってよい理由（#24 1-2 で判断した）。理由が無くなったら消す
 KNOWN = {
-    ("sighted-aeo-content-plan", "sighted-aeo-measure", "計測結果"): UNDECIDED,
-    ("sighted-aeo-content-plan", "sighted-analysis", "計測結果"): UNDECIDED,
-    ("sighted-aeo-measure", "sighted-analysis", "計測結果"): UNDECIDED,
-    ("sighted-aeo-measure", "sighted-deliverable-check", "レポート"): UNDECIDED,
-    ("sighted-analysis", "sighted-setup", "mcp tool"): UNDECIDED,
+    ("sighted-aeo-measure", "sighted-deliverable-check", "レポート"): (
+        "作る（measure の「月次レポートを作って」）と、出す前に確かめる（deliverable-check）で、頼み方の動詞が違う"
+    ),
+    ("sighted-analysis", "sighted-setup", "mcp tool"): (
+        "ツールを使う前（analysis）と、ツールが無い・認証が要る（setup）。analysis は setup を名指しで指している"
+    ),
 }
 
 errors = []
@@ -199,7 +199,7 @@ def check_plugin(plugin_dir):
             key = (a, b, word)
             hits.add(key)
             if key in KNOWN:
-                print(f"既知の重なり（{KNOWN[key]}）: {plugin_dir.name} の {a} と {b}: 「{word}」")
+                print(f"重なってよい: {plugin_dir.name} の {a} と {b}: 「{word}」（{KNOWN[key]}）")
             else:
                 error(skills[a][0], f"description の使いどころが {b} と重なっています: 「{word}」")
     return hits
