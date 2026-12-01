@@ -11,7 +11,7 @@ Codex で Sighted のプラグイン（MCP サーバーと skill）を使うた�
 
 Sighted の MCP サーバーの URL は `https://mcp.stg.sighted-aeo.com/mcp`（以下「Sighted の URL」）。
 
-- この手順の中では計測（`run_query`）を実行しない。
+- この手順の中では計測（`run_queries`）を実行しない。
 - Codex の設定（`config.toml`・承認の設定）を、利用者の OK なしに書き換えない。
 
 ## 利用者がまずやること（アカウントが無いとき）
