@@ -1,0 +1,31 @@
+# stg から prod（tkbstore/sighted-plugin）へ移すときの置き換え（#25）。
+# sync-to-prod.py はこのファイルを読むだけで、書き換えない。足すかどうかは人が判断する。
+
+# 移す対象（stg のリポジトリの根からの相対パス。git で管理しているファイルだけ）
+sources = ["skills-src"]
+
+# 置き換えたあとに残っていたら止める語（大文字小文字を区別しない正規表現）
+leftover = "stg|ステージング|staging"
+
+# prod で版を上げるファイル（Claude 用と Codex 用。上げる前に両方の版が同じことを確かめる）
+version_files = [
+  "plugins/sighted/.claude-plugin/plugin.json",
+  "plugins/sighted-codex/plugin.json",
+]
+
+# 置き換え（上から順に、ファイルの中身とパスの両方に当てる）
+[[replace]]
+from = "https://mcp.stg.sighted-aeo.com"
+to = "https://mcp.sighted-aeo.com"
+
+[[replace]]
+from = "https://stg.sighted-aeo.com"
+to = "https://sighted-aeo.com"
+
+[[replace]]
+from = "接続先は Sighted の**ステージング環境（stg）**。見えるのは stg のアカウントのデータだけ。"
+to = "接続先は Sighted の**本番環境**。見えるのは接続したアカウントのデータだけ。"
+
+[[replace]]
+from = "sighted-stg"
+to = "sighted"
