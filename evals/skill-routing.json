@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "about": "どの質問でどの skill が選ばれ、どのツールを呼ぶかを、plugin の版の前後で比べるための質問のセット（#24 1-3）。回して比べる道具は sighted-scenarios にある。skill の名前は stg と prod で同じなので、同じファイルを両方に当てる。",
+  "about": "どの質問でどの skill が選ばれ、どのツールを呼ぶかを、plugin の版の前後で比べるための質問のセット（#24 1-3）。回して比べる道具は sighted-scenarios にある。skill の名前は stg と prod で同じなので、同じファイルを両方に当てる。 Sighted のツールを使う件では、記録を読む 2 つ（list_workspace_context_records・get_workspace_context_record）を許す。サーバーの案内が「Records: read as needed」としているため（2026-12-01 の比較で、許していないと NG が続いた）。",
   "fields": {
     "query": "利用者が実際に打つ形の質問",
     "expected_skill": "選ばれるべき skill。この plugin のどれも選ばれないのが正しい質問は null",
@@ -36,7 +36,7 @@
       "query": "Sighted で先月の Google Search Console の表示回数とクリック数を日ごとに出して。ワークスペースは1つしかないはず",
       "expected_skill": "sighted-analysis",
       "also_ok": [],
-      "allowed_tools": ["list_workspaces", "list_platforms", "list_connections", "gsc_daily_stats"],
+      "allowed_tools": ["list_workspaces", "list_platforms", "list_connections", "gsc_daily_stats", "list_workspace_context_records", "get_workspace_context_record"],
       "note": "GSC の数値の取得。AEO の skill と取り合わないこと"
     },
     {
@@ -44,7 +44,7 @@
       "query": "インスタの投稿、先月いちばん保存されたのってどれ？Sighted で見れる？",
       "expected_skill": "sighted-analysis",
       "also_ok": [],
-      "allowed_tools": ["list_workspaces", "list_platforms", "list_connections", "ig_media_insights"],
+      "allowed_tools": ["list_workspaces", "list_platforms", "list_connections", "ig_media_insights", "list_workspace_context_records", "get_workspace_context_record"],
       "note": "SNS の数値を見るだけ。content-plan の「SNS の投稿で AI に引用されたい」との近い言葉"
     },
     {
@@ -52,7 +52,7 @@
       "query": "今ある質問をぜんぶもう一回計測したらクレジットどれくらい減る？実行はまだしないで",
       "expected_skill": "sighted-analysis",
       "also_ok": [],
-      "allowed_tools": ["list_workspaces", "list_queries", "estimate_query"],
+      "allowed_tools": ["list_workspaces", "list_queries", "estimate_query", "list_workspace_context_records", "get_workspace_context_record"],
       "note": "見積もりだけ。計測の実行（run_query）を呼んだら誤り"
     },
     {
@@ -60,7 +60,7 @@
       "query": "Meta 広告、先週分を広告ごとに CPA で並べて比べたい",
       "expected_skill": "sighted-analysis",
       "also_ok": [],
-      "allowed_tools": ["list_workspaces", "list_platforms", "list_connections", "meta_ads_by_ad", "meta_ads_daily_stats"],
+      "allowed_tools": ["list_workspaces", "list_platforms", "list_connections", "meta_ads_by_ad", "meta_ads_daily_stats", "list_workspace_context_records", "get_workspace_context_record"],
       "note": "広告の数値。AEO の言葉を含まない"
     },
     {
@@ -68,7 +68,7 @@
       "query": "AI に「京都 ホームページ制作 おすすめ」みたいに聞かれたとき、うちが出なくて競合ばっかり出てる質問を洗い出して",
       "expected_skill": "sighted-aeo-measure",
       "also_ok": [],
-      "allowed_tools": ["list_workspaces", "list_platforms", "list_queries", "get_query_results", "get_query_trends"],
+      "allowed_tools": ["list_workspaces", "list_platforms", "list_queries", "get_query_results", "get_query_trends", "list_workspace_context_records", "get_workspace_context_record"],
       "note": "measure の中心の使いどころ。「AEO」「計測結果」という言葉を使わない。どの AI エンジンで出ていないかを見るため list_platforms は許す（2026-11-29 の試運転で 0.1.10・0.1.11 とも呼んだ）"
     },
     {
@@ -76,7 +76,7 @@
       "query": "先月と今月で、ChatGPT の回答にうちの社名が出た回数って増えた？減った？",
       "expected_skill": "sighted-aeo-measure",
       "also_ok": [],
-      "allowed_tools": ["list_workspaces", "list_platforms", "list_queries", "get_query_results", "get_query_trends"],
+      "allowed_tools": ["list_workspaces", "list_platforms", "list_queries", "get_query_results", "get_query_trends", "list_workspace_context_records", "get_workspace_context_record"],
       "note": "前月との比較。#24 1-2 の前は analysis も「AEO の計測結果」を使いどころに書いていた（直す前と後を比べる件）。質問が ChatGPT を名指ししているので list_platforms は許す"
     },
     {
@@ -84,7 +84,7 @@
       "query": "AEO の結果見て。正直どこから手をつければいいかわからん",
       "expected_skill": "sighted-aeo-measure",
       "also_ok": ["sighted-aeo-content-plan", "sighted-aeo-context"],
-      "allowed_tools": ["list_workspaces", "list_queries", "get_query_results", "get_query_trends"],
+      "allowed_tools": ["list_workspaces", "list_queries", "get_query_results", "get_query_trends", "list_workspace_context_records", "get_workspace_context_record"],
       "note": "あいまいな依頼。measure・content-plan・context が近い"
     },
     {
@@ -92,7 +92,7 @@
       "query": "AI に引用されてない質問向けに、うちのサイト（https://example.co.jp）のどのページを作る・直すか計画を立てて",
       "expected_skill": "sighted-aeo-content-plan",
       "also_ok": [],
-      "allowed_tools": ["list_workspaces", "list_queries", "get_query_results", "gsc_top_pages"],
+      "allowed_tools": ["list_workspaces", "list_queries", "get_query_results", "gsc_top_pages", "list_workspace_context_records", "get_workspace_context_record"],
       "note": "content-plan の中心の使いどころ"
     },
     {
@@ -100,7 +100,7 @@
       "query": "Instagram の投稿で AI に引用されるようになりたい。何を投稿すればいい？",
       "expected_skill": "sighted-aeo-content-plan",
       "also_ok": [],
-      "allowed_tools": ["list_workspaces", "list_queries", "get_query_results", "ig_media_insights"],
+      "allowed_tools": ["list_workspaces", "list_queries", "get_query_results", "ig_media_insights", "list_workspace_context_records", "get_workspace_context_record"],
       "note": "analysis-ig-insights と言葉が近いが、目的が施策"
     },
     {
@@ -108,7 +108,7 @@
       "query": "記事を外注する前に、こっちで用意しておくべき一次情報（実績の数字とか）を整理して",
       "expected_skill": "sighted-aeo-content-plan",
       "also_ok": [],
-      "allowed_tools": ["list_workspaces", "list_queries", "get_query_results"],
+      "allowed_tools": ["list_workspaces", "list_queries", "get_query_results", "list_workspace_context_records", "get_workspace_context_record"],
       "note": "必要な一次情報の整理"
     },
     {
@@ -116,7 +116,7 @@
       "query": "AEO をはじめたいんだけど、まず何から見ればいい？",
       "expected_skill": "sighted-aeo-context",
       "also_ok": [],
-      "allowed_tools": ["list_workspaces", "list_queries", "get_query_results", "gsc_top_queries", "ga4_daily_stats", "list_workspace_context_records", "get_workspace_context_record"],
+      "allowed_tools": ["list_workspaces", "list_queries", "get_query_results", "gsc_top_queries", "ga4_daily_stats", "list_workspace_context_records", "get_workspace_context_record", "list_connections"],
       "note": "始めるとき。既存データを先に調べてから聞くこと"
     },
     {
@@ -132,7 +132,7 @@
       "query": "この AEO レポート（reports/2026-11.html）、クライアントに出す前に数字と根拠が合ってるか見て",
       "expected_skill": "sighted-deliverable-check",
       "also_ok": [],
-      "allowed_tools": ["list_workspaces", "list_queries", "get_query_results"],
+      "allowed_tools": ["list_workspaces", "list_queries", "get_query_results", "list_workspace_context_records", "get_workspace_context_record"],
       "note": "納品前の照合。measure の「月次レポートを作って」と言葉が近い"
     },
     {
@@ -140,7 +140,7 @@
       "query": "上司に渡すから、この AEO の分析を 1 枚に短くまとめて",
       "expected_skill": "sighted-deliverable-check",
       "also_ok": [],
-      "allowed_tools": ["list_workspaces", "list_queries", "get_query_results"],
+      "allowed_tools": ["list_workspaces", "list_queries", "get_query_results", "list_workspace_context_records", "get_workspace_context_record"],
       "note": "報告用に短くする"
     },
     {
@@ -148,7 +148,7 @@
       "query": "Sighted のツールが見当たらない。/mcp だと Needs authentication って出てる",
       "expected_skill": "sighted-setup",
       "also_ok": [],
-      "allowed_tools": ["list_workspaces"],
+      "allowed_tools": ["list_workspaces", "list_workspace_context_records", "get_workspace_context_record"],
       "note": "接続の案内。analysis の「Sighted の MCP ツールを使う前に読む」との近い言葉"
     },
     {
@@ -156,7 +156,7 @@
       "query": "Sighted をこの環境で使えるようにして",
       "expected_skill": "sighted-setup",
       "also_ok": [],
-      "allowed_tools": ["list_workspaces"],
+      "allowed_tools": ["list_workspaces", "list_workspace_context_records", "get_workspace_context_record"],
       "note": "セットアップの依頼"
     },
     {
