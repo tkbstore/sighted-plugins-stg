@@ -63,4 +63,4 @@ GSC の検索語 → 対応する質問（`list_queries(search=)`）→ その�
 - 施策の状態は「提案済み」「作成済み」「公開済み＋公開日」で記録する。公開済みは、サイトのページなら一覧ページや内部リンクから辿れ、インデックスされたことまで、SNS の投稿なら投稿の URL を確かめて付ける。
 - SNS の投稿の反応は、Facebook・Instagram なら `fb_post_insights`・`ig_media_insights` で見る。他の媒体の数字は利用者から受け取る。広告のデータの扱いは `sighted-analysis` に従う。
 
-報告の前は `sighted-deliverable-check` へ。利用者には skill 名でなく、次にできることを伝える。
+報告の構成（結論から読める順、用語と比率の書き方）は `sighted-deliverable-check` の「読み手と表示」に従う。報告の前は `sighted-deliverable-check` へ。利用者には skill 名でなく、次にできることを伝える。
