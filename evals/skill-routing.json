@@ -64,6 +64,22 @@
       "note": "広告の数値。AEO の言葉を含まない"
     },
     {
+      "id": "analysis-gsc-top",
+      "query": "先月、Google 検索で表示が多かった検索語と、クリックが多かったページを、それぞれ上から10個出して",
+      "expected_skill": "sighted-analysis",
+      "also_ok": [],
+      "allowed_tools": ["list_workspaces", "list_platforms", "list_connections", "gsc_top_queries", "gsc_top_pages", "list_workspace_context_records", "get_workspace_context_record"],
+      "note": "GSC の上位の検索語とページ。それまでの比較で一度も呼ばれていなかった gsc_top_queries・gsc_top_pages を使う質問（#37 の 2）"
+    },
+    {
+      "id": "analysis-run-status",
+      "query": "昨日 Sighted で手動で回した計測、ちゃんと終わってる？失敗したエンジンはある？",
+      "expected_skill": "sighted-analysis",
+      "also_ok": [],
+      "allowed_tools": ["list_workspaces", "list_queries", "list_execution_jobs", "get_execution_job", "get_query_results", "list_workspace_context_records", "get_workspace_context_record"],
+      "note": "実行の結果を確かめるだけ。それまでの比較で一度も呼ばれていなかった list_execution_jobs・get_execution_job を使う質問（#37 の 2）。もう一度実行（run_queries）したら誤り"
+    },
+    {
       "id": "measure-competitors-win",
       "query": "AI に「京都 ホームページ制作 おすすめ」みたいに聞かれたとき、うちが出なくて競合ばっかり出てる質問を洗い出して",
       "expected_skill": "sighted-aeo-measure",
