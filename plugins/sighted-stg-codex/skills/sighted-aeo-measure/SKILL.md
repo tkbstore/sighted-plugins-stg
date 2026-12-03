@@ -1,6 +1,6 @@
 ---
 name: sighted-aeo-measure
-description: AEO（AI の回答での露出）の計測結果を読み、自社が挙がらず他社が挙がっている質問、その頻度と届きうる人数、原因の仮説を検討するときに使う。「AEO の結果を見て」「AI で自社が出てこない」「競合は出ているのに」「前月と比べて」「AEO の月次レポートを作って」で使う。Use when reading Sighted AEO results to find where competitors appear and you don't, how often, how many people it could reach, and what may explain it.
+description: AEO（AI の回答での露出）の計測結果を読み、自社の名前が出た回数・引用の数とその増減、自社が挙がらず他社が挙がっている質問、その頻度と届きうる人数、原因の仮説を検討するときに使う。「AEO の結果を見て」「AI で自社が出てこない」「競合は出ているのに」「前月と比べて増えた？」「AEO の月次レポートを作って」で使う。Use when reading Sighted AEO results to see how often your name is mentioned or cited and how that changed, where competitors appear and you don't, how many people it could reach, and what may explain it.
 ---
 
 # AEO の結果を読む
