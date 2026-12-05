@@ -149,12 +149,16 @@ Sighted の画面を案内するときに使う完全な URL。**本番に変わ
 | `legal_consent_required` | 利用規約・プライバシーポリシーの新しい版への同意が要る | `consent_url` と `documents` を示し、Sighted で同意してもらう |
 | `legal_consent_check_unavailable` | 一時的に確かめられない | 時間を置いてやり直す。同意し直しは求めない |
 | `connection_selection_required` | 同じ種類の接続が複数ある | 2 章の 5 |
-| `workspace not found`・`query not found` で始まる文、`connection_not_accessible` | ID が違うか、使えない | `list_workspaces`・`list_connections` などで ID を確かめ直す |
+| `not_found`、`workspace not found`・`query not found` で始まる文、`connection_not_accessible` | ID が違うか、使えない（クエリの管理・実行のツールは `not_found` で、WS とクエリのどちらが無いかを区別しない） | `list_workspaces`・`list_queries`・`list_connections` などで ID を確かめ直す |
+| `invalid_input` | 引数の形が違う（一括の追加では `item_index`・`field` で項目が分かる） | 示された項目を直し、直した内容を利用者に見せてから呼び直す。値を推測で埋めない |
+| `invalid_platform` | 指定したエンジンが無い・終了した・まだ使えない | `list_platforms` で使えるエンジンを確かめ、利用者に選び直してもらう |
 | `rate_limited`（`retry_after` 付き） | `run_queries`・`create_queries` の呼び出しが短い時間に集中した（利用者ごと・ツールごと1分10回。件数ではなく呼び出しの回数で数える） | 示された `retry_after` 秒だけ待ってからやり直す。すぐに繰り返し呼び直さない |
 | `rate_limit_unavailable` | 回数を一時的に確かめられない | 時間を置いてやり直す |
 | `confirmation_invalid`・`confirmation_stale` | 削除の確認内容（対象・設定・件数）が `preview_delete_queries` の時点から変わった | 新しく `preview_delete_queries` を呼び直し、利用者に見せて確認を取り直す（7 章）。削除は実行しない |
 | `last_platform_required` | 対象プラットフォームが全部無効になる変更、または有効なプラットフォームが無いクエリの再開 | 有効にするプラットフォームを1つ以上残すか指定してもらう |
-| `no active platform` を含む文 | クエリに有効なエンジンが無い | Sighted のクエリ画面でエンジンを有効にしてもらう |
+| `no_active_platform`（`run_queries` の項目の `error_code`）、`no active platform` を含む文 | クエリに有効なエンジンが無い | Sighted のクエリ画面でエンジンを有効にしてもらう |
+| `run_conflict` | 同じ WS への別の変更と重なり、実行を始められなかった（何も始まらず、課金もされていない） | 少し置いてから、新しい見積もりと OK でやり直す（5 章）。自動で呼び直さない |
+| `workspace_settlement_pending` | WS を復元した直後で、前の実行の返金の処理が終わっていない | 時間を置いてからやり直すよう伝える。新しい実行は始まっていない |
 | `scope required: mcp:write` | この接続は読み取りだけで、実行・追加・変更・削除ができない | Sighted の画面から行ってもらう |
 
 - `connections_url`・`consent_url`・`purchase_url` を示すときも、「画面の URL」の節の決まり（`https://` で入口と同じ origin のときだけ使う）を守る。
