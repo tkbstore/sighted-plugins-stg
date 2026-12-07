@@ -117,7 +117,7 @@ codex plugin marketplace remove sighted
 - 構成:
   - `.claude-plugin/marketplace.json`（Claude のマーケットプレイス）と `plugins/sighted-stg/`（`.claude-plugin/plugin.json`・`.mcp.json`・`skills/`）。
   - `.agents/plugins/marketplace.json`（Codex のマーケットプレイス。`source.path` はリポジトリの根から）と `plugins/sighted-stg-codex/`（`plugin.json`・`mcp.json`・`skills/`）。
-  - `skills-src/`: skill の原稿。`sighted-analysis`・`sighted-aeo-context`・`sighted-aeo-measure`・`sighted-aeo-content-plan`・`sighted-deliverable-check` は両方に共通、`sighted-setup` は `claude/`・`codex/` で別。
+  - `skills-src/`: skill の原稿。`sighted-analysis`・`sighted-aeo-context`・`sighted-aeo-measure`・`sighted-aeo-content-plan`・`sighted-deliverable-check`・`sighted-marketing-grandma` は両方に共通、`sighted-setup` は `claude/`・`codex/` で別。
   - `docs/chatgpt.md`: ChatGPT での追加手順。
 - skill は `skills-src/` の原稿を直し、次のコマンドで各プラグインへコピーして一緒に commit します（プラグインの中のコピーを直接直さない）。CI（`.github/workflows/check.yml`）が原稿と各コピーの一致を検査します。
 

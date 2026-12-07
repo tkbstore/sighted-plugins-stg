@@ -1,6 +1,6 @@
 """skill の選ばれ方を比べる質問のセット（evals/skill-routing.json）の形を検査する（#24 1-3）。
 
-- JSON として読め、cases が 10〜20 件で、id が重ならないこと
+- JSON として読め、cases が 10〜22 件で、id が重ならないこと
 - expected_skill・also_ok が、skills-src にある skill の名前（または expected_skill の null）であること
 - allowed_tools が read_only_tools の中にあること。read_only_tools に、計測の実行・作成・変更・削除のツールを入れないこと
   （クレジットを使う・データを書き換えるツールを、評価で呼ばせないため）
@@ -16,7 +16,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-MIN_CASES, MAX_CASES = 10, 20
+MIN_CASES, MAX_CASES = 10, 22  # skill が 7 つになったので、1 つ 3 件ほどまで
 WRITE_TOOL = re.compile(r"^(run|create|update|delete|preview)_")
 
 

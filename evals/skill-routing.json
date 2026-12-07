@@ -176,6 +176,14 @@
       "note": "セットアップの依頼"
     },
     {
+      "id": "grandma-rename",
+      "query": "来月サービス名を変えようと思ってる。決める前に一度ちょっと待ったをかけて",
+      "expected_skill": "sighted-marketing-grandma",
+      "also_ok": ["sighted-aeo-context"],
+      "allowed_tools": ["list_workspaces", "list_queries", "get_query_results", "list_workspace_context_records", "get_workspace_context_record"],
+      "note": "打ち手を決める前の確認。context の「マーケの相談で最初に読む」と近いので also_ok"
+    },
+    {
       "id": "none-seo-title",
       "query": "Google の検索順位を上げるためのタイトルの付け方を一般論で教えて",
       "expected_skill": null,

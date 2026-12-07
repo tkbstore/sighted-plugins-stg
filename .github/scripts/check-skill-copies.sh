@@ -16,6 +16,8 @@ skills-src/sighted-aeo-content-plan/SKILL.md plugins/sighted-stg/skills/sighted-
 skills-src/sighted-aeo-content-plan/SKILL.md plugins/sighted-stg-codex/skills/sighted-aeo-content-plan/SKILL.md
 skills-src/sighted-deliverable-check/SKILL.md plugins/sighted-stg/skills/sighted-deliverable-check/SKILL.md
 skills-src/sighted-deliverable-check/SKILL.md plugins/sighted-stg-codex/skills/sighted-deliverable-check/SKILL.md
+skills-src/sighted-marketing-grandma/SKILL.md plugins/sighted-stg/skills/sighted-marketing-grandma/SKILL.md
+skills-src/sighted-marketing-grandma/SKILL.md plugins/sighted-stg-codex/skills/sighted-marketing-grandma/SKILL.md
 skills-src/claude/sighted-setup/SKILL.md plugins/sighted-stg/skills/sighted-setup/SKILL.md
 skills-src/codex/sighted-setup/SKILL.md plugins/sighted-stg-codex/skills/sighted-setup/SKILL.md
 '
