@@ -130,6 +130,8 @@ codex plugin marketplace remove sighted
   cp skills-src/sighted-aeo-measure/SKILL.md plugins/sighted-stg-codex/skills/sighted-aeo-measure/SKILL.md
   cp skills-src/sighted-aeo-content-plan/SKILL.md plugins/sighted-stg/skills/sighted-aeo-content-plan/SKILL.md
   cp skills-src/sighted-aeo-content-plan/SKILL.md plugins/sighted-stg-codex/skills/sighted-aeo-content-plan/SKILL.md
+  cp -r skills-src/sighted-marketing-grandma/. plugins/sighted-stg/skills/sighted-marketing-grandma/
+  cp -r skills-src/sighted-marketing-grandma/. plugins/sighted-stg-codex/skills/sighted-marketing-grandma/
   cp skills-src/sighted-deliverable-check/SKILL.md plugins/sighted-stg/skills/sighted-deliverable-check/SKILL.md
   cp skills-src/sighted-deliverable-check/SKILL.md plugins/sighted-stg-codex/skills/sighted-deliverable-check/SKILL.md
   cp skills-src/claude/sighted-setup/SKILL.md plugins/sighted-stg/skills/sighted-setup/SKILL.md

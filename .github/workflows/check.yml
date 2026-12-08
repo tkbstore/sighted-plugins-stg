@@ -93,3 +93,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 .github/scripts/check-skill-routing.py
+
+  grandma-principles:
+    name: おばあちゃんの原則と、原則を選ぶ質問のセット
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/check-grandma-principles.py
