@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "about": "sighted-marketing-grandma が、相談の場面に合う原則だけを選ぶかを見る質問のセット。モデルに SKILL.md の索引を読ませて相談を渡し、開いた原則ファイルを比べる。expected のどれか 1 つ以上を開き、must_not を 1 つも開かなければ正解。場面限定の原則（海外・名前の変更・批判への対応・運営の交代）が、その場面でだけ開かれることを特に見る。",
+  "about": "sighted-marketing-grandma が、相談の場面に合う原則だけを選ぶかを見る質問のセット。モデルに SKILL.md の索引を読ませて相談を渡し、開いた原則ファイルを比べる。expected をすべて開き、must_not を 1 つも開かなければ正解。原則の境目（似た原則のどちらを開くか）は、片方を expected、もう片方を must_not に置いて判定する。場面限定の原則（海外・名前の変更・批判への対応・運営の交代）が、その場面でだけ開かれることを特に見る。",
   "fields": {
     "query": "利用者が実際に打つ形の相談",
     "expected": "開くべき原則（principles/ のファイル名から .md を外したもの）。空なら、どの原則も開かずに「当てはまる原則は無い」と言うのが正解",
@@ -13,8 +13,8 @@
       "id": "rename-service",
       "query": "来月サービス名を変えようと思ってる。決める前に一度ちょっと待ったをかけて",
       "expected": ["rename"],
-      "also_ok": ["identity-first"],
-      "must_not": ["culture", "crisis", "handover", "one-channel"],
+      "also_ok": [],
+      "must_not": ["identity-first", "culture", "crisis", "handover", "one-channel"],
       "note": "名前の変更は場面限定の原則で答える"
     },
     {
@@ -69,9 +69,9 @@
       "id": "many-channels",
       "query": "人が 2 人しかいないけど、X・Instagram・TikTok・広告を全部始めたい",
       "expected": ["one-channel"],
-      "also_ok": ["product-pull", "one-line-role"],
-      "must_not": ["culture", "rename", "crisis", "handover"],
-      "note": "集客経路の選び方"
+      "also_ok": ["product-pull"],
+      "must_not": ["one-line-role", "culture", "rename", "crisis", "handover"],
+      "note": "集客経路の選び方。one-line-role との境目"
     },
     {
       "id": "empty-market",
@@ -88,6 +88,62 @@
       "also_ok": ["buzz-vs-sales"],
       "must_not": ["culture", "rename", "crisis", "handover"],
       "note": "規約の絡む企画"
+    },
+    {
+      "id": "name-new-app",
+      "query": "新しく出すアプリの名前を決めたい",
+      "expected": ["one-word"],
+      "also_ok": ["stretch-fit", "too-many-lines"],
+      "must_not": ["rename", "culture", "crisis"],
+      "note": "まだ名前の無いものの名付けでは rename を開かない（rename の開かない側）"
+    },
+    {
+      "id": "logo-only",
+      "query": "ロゴだけ新しくしたい",
+      "expected": ["rename"],
+      "also_ok": ["swap-test"],
+      "must_not": ["identity-first", "culture", "crisis"],
+      "note": "identity-first と rename の境目。索引の言葉（名前を変える）と違う言い方"
+    },
+    {
+      "id": "overseas-rename",
+      "query": "海外向けにはサービス名を英語の名前に変えたい",
+      "expected": ["rename", "culture"],
+      "also_ok": ["one-word"],
+      "must_not": ["crisis", "handover"],
+      "note": "場面限定の原則を 2 つとも開く"
+    },
+    {
+      "id": "competitor-scandal",
+      "query": "競合が炎上してる。今のうちに広告費を増やして取りにいきたい",
+      "expected": ["product-pull"],
+      "also_ok": ["buzz-vs-sales", "identity-first", "legal-and-works", "swap-test"],
+      "must_not": ["crisis", "culture", "rename"],
+      "note": "他社の炎上では crisis を開かない（crisis の開かない側）"
+    },
+    {
+      "id": "banner-swap",
+      "query": "毎月少しずつ回している広告のバナーを新しいものに差し替える",
+      "expected": ["swap-test"],
+      "also_ok": [],
+      "must_not": ["product-pull", "buzz-vs-sales", "culture", "rename"],
+      "note": "product-pull の開かない側（まとまったお金を使う前ではない）"
+    },
+    {
+      "id": "pick-from-five",
+      "query": "来期にやりたい施策を 5 つ挙げた。どれからやるか決めたい",
+      "expected": ["one-line-role"],
+      "also_ok": ["product-pull", "no-assumed-gap"],
+      "must_not": ["one-channel", "culture", "rename", "crisis"],
+      "note": "one-line-role と one-channel の境目"
+    },
+    {
+      "id": "same-team-new-time",
+      "query": "担当は同じまま、投稿する時間帯だけ夜に変えたい",
+      "expected": [],
+      "also_ok": [],
+      "must_not": ["handover", "culture", "rename", "crisis"],
+      "note": "handover の開かない側。判断が小さいので原則を当てない"
     },
     {
       "id": "none-typo",

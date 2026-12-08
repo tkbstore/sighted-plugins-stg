@@ -25,12 +25,12 @@ description: マーケの打ち手を決める前の点検。新商品や新カ�
 | 一語で違いを持ち、何かを捨てる | 打ち出し方・メッセージ・狙う質問をこれから決める | `principles/one-word.md` |
 | 名前を伏せても自分だと分かるか | ページ・記事・広告・ロゴを出す直前 | `principles/swap-test.md` |
 | 話題と売れる・残るを混同しない | 話題作り、キャンペーン、インフルエンサー、イメージ広告 | `principles/buzz-vs-sales.md` |
-| 名前やロゴは顧客の得で変える | 場面限定：社名・サービス名・ロゴを変える | `principles/rename.md` |
+| 名前やロゴは顧客の得で変える | 場面限定：今ある社名・サービス名・ロゴを変える（新しく名付けるなら `one-word`） | `principles/rename.md` |
 | いまの顧客が納得できる範囲で広げる | 新カテゴリ・新しい商品・新しい質問に手を広げる | `principles/stretch-fit.md` |
 | 空白も顧客像も思い込みで埋めない | 「誰もやっていないから機会だ」、狙う顧客像を描く | `principles/no-assumed-gap.md` |
 | 販促の前に製品の引きを確かめる | 販促にまとまったお金や人を使う前 | `principles/product-pull.md` |
 | 品揃えや名前を増やしすぎない | いまの領域の中で商品・プラン・名前を足す（新しい領域なら `stretch-fit`） | `principles/too-many-lines.md` |
-| 批判や不具合には速く誠実に | 場面限定：批判・炎上・不具合への対応 | `principles/crisis.md` |
+| 批判や不具合には速く誠実に | 場面限定：自社への批判・炎上・不具合への対応（他社の炎上は当てはまらない） | `principles/crisis.md` |
 | 運営が替わってもやり方を壊さない | 場面限定：担当・運営・委託先が替わる | `principles/handover.md` |
 | 別の言語・文化での受け取られ方 | 場面限定：海外展開、別の言語での発信や名付け | `principles/culture.md` |
 | 奇抜な施策の前に法律と動作 | 懸賞・規約の絡む企画、前例の少ない仕掛け | `principles/legal-and-works.md` |
