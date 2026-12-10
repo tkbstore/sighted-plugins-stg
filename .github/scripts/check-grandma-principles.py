@@ -1,7 +1,9 @@
 """sighted-marketing-grandma の原則と、原則を選ぶ質問のセットの形を検査する（手元でも CI でも走る）。
 
 - SKILL.md の索引が principles/ の各ファイルを 1 回ずつ指し、索引に無いファイルが無いこと
-- 各原則のファイルに「当てはまる場面」「当てはまらない場面」「確認の問い」があること
+- 各原則のファイルに「当てはまる場面」「当てはまらない場面」「確認の問い」「やり方」「危ない案の型」があり、
+  「やり方」と「危ない案の型」がそれぞれ 3〜5 個の箇条であること
+- 索引の各行に「何をするか」が書いてあること
 - evals/marketing-grandma-principles.json の expected・also_ok・must_not が、ある原則の名前で、互いに重ならないこと
 - 索引で「場面限定」とした原則が、expected と must_not の両方に 1 件以上あること
   （その場面でだけ開くことを、開く側と開かない側の両方で見るため）
@@ -18,7 +20,24 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SKILL = "skills-src/sighted-marketing-grandma"
 EVALS = "evals/marketing-grandma-principles.json"
-FIELDS = ["当てはまる場面", "当てはまらない場面", "確認の問い"]
+FIELDS = ["当てはまる場面", "当てはまらない場面", "確認の問い", "やり方", "危ない案の型"]
+LISTS = ["やり方", "危ない案の型"]
+
+
+def sub_items(text, field):
+    """「- field：」の下に続く字下げの箇条を数える。"""
+    lines = text.splitlines()
+    count, inside = 0, False
+    for line in lines:
+        if line.startswith(f"- {field}："):
+            inside = True
+            continue
+        if inside:
+            if line.startswith("  - "):
+                count += 1
+            else:
+                break
+    return count
 
 
 def check(root):
@@ -36,11 +55,19 @@ def check(root):
     for name in sorted(files - set(named)):
         errors.append(f"principles/{name}.md が索引にありません")
     situational = {name for cells, name in rows if "場面限定" in cells}
+    for cells, name in rows:
+        parts = [c.strip() for c in cells.split("|")]
+        if len(parts) < 3 or not parts[2]:
+            errors.append(f"索引の {name} の行に「何をするか」がありません")
     for name in sorted(files):
         text = (skill_dir / "principles" / f"{name}.md").read_text(encoding="utf-8")
         for field in FIELDS:
             if f"- {field}：" not in text:
                 errors.append(f"principles/{name}.md に「{field}」がありません")
+        for field in LISTS:
+            n = sub_items(text, field)
+            if f"- {field}：" in text and not 3 <= n <= 5:
+                errors.append(f"principles/{name}.md の「{field}」が {n} 個です（3〜5 個にする）")
 
     data = json.loads((root / EVALS).read_text(encoding="utf-8"))
     seen = set()
