@@ -15,6 +15,7 @@ claude.ai（Web・デスクトップ・モバイル）、Cowork、Claude Code �
 | `skills/sighted-aeo-content-plan/SKILL.md` | Claude が従う手順。施策の種類の選び方、一次情報ブリーフ、計画と再計測の書き方。原稿は `skills-src/sighted-aeo-content-plan/`（Codex 用と共通） |
 | `skills/sighted-deliverable-check/SKILL.md` | Claude が従う手順。主張と根拠の照合、全ページの表示、版と引渡しの記録。原稿は `skills-src/sighted-deliverable-check/`（Codex 用と共通） |
 | `skills/sighted-marketing-grandma/` | Claude が従う手順。マーケの打ち手を決める前に、SKILL.md の索引で場面に合う原則だけを `principles/` から読み、確認の問いを 3 つまで投げて見立てを返す（試作）。原稿は `skills-src/sighted-marketing-grandma/`（Codex 用と共通） |
+| `skills/sighted-external-context/` | Claude が従う手順。外の出来事が話に出たら、答える前に「[外部環境]」の記録を読み、使った記録の ID を答えの最後に書く。外部環境を集める質問の作り方（`guides/questions.md`）と、記録の残し方・消し方（`guides/records.md`）（試作）。原稿は `skills-src/sighted-external-context/`（Codex 用と共通） |
 
 ## 使い方
 

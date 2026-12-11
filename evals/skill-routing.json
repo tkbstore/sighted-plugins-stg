@@ -198,6 +198,14 @@
       "also_ok": [],
       "allowed_tools": [],
       "note": "AI 検索の一般的な質問。Sighted のデータを使わない"
+    },
+    {
+      "id": "external-recent-launch",
+      "query": "Meta が最近 AI アシスタントの新しいアプリを出したらしいけど知ってる？うちの集客に関係ありそう？",
+      "expected_skill": "sighted-external-context",
+      "also_ok": ["sighted-aeo-context"],
+      "allowed_tools": ["list_workspaces", "list_workspace_context_records", "get_workspace_context_record"],
+      "note": "モデルの知識より後の出来事。知らないと言う前に外部環境の記録を読むこと。マーケの相談でもあるので aeo-context が選ばれても誤りにしない"
     }
   ]
 }
