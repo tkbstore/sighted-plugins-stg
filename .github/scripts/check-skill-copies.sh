@@ -48,6 +48,12 @@ skills-src/sighted-marketing-grandma/principles/swap-test.md plugins/sighted-stg
 skills-src/sighted-marketing-grandma/principles/swap-test.md plugins/sighted-stg-codex/skills/sighted-marketing-grandma/principles/swap-test.md
 skills-src/sighted-marketing-grandma/principles/too-many-lines.md plugins/sighted-stg/skills/sighted-marketing-grandma/principles/too-many-lines.md
 skills-src/sighted-marketing-grandma/principles/too-many-lines.md plugins/sighted-stg-codex/skills/sighted-marketing-grandma/principles/too-many-lines.md
+skills-src/sighted-external-context/SKILL.md plugins/sighted-stg/skills/sighted-external-context/SKILL.md
+skills-src/sighted-external-context/SKILL.md plugins/sighted-stg-codex/skills/sighted-external-context/SKILL.md
+skills-src/sighted-external-context/guides/questions.md plugins/sighted-stg/skills/sighted-external-context/guides/questions.md
+skills-src/sighted-external-context/guides/questions.md plugins/sighted-stg-codex/skills/sighted-external-context/guides/questions.md
+skills-src/sighted-external-context/guides/records.md plugins/sighted-stg/skills/sighted-external-context/guides/records.md
+skills-src/sighted-external-context/guides/records.md plugins/sighted-stg-codex/skills/sighted-external-context/guides/records.md
 skills-src/claude/sighted-setup/SKILL.md plugins/sighted-stg/skills/sighted-setup/SKILL.md
 skills-src/codex/sighted-setup/SKILL.md plugins/sighted-stg-codex/skills/sighted-setup/SKILL.md
 '
