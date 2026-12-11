@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "about": "stg で作った skill（外部環境・おばあちゃん）を本番のデータにつないだ写しと、本番のプラグインに同じ質問を投げ、選ばれた skill・呼ばれたツール・答え（使った記録の ID を含む）を並べるための質問の組（2026-12-11）。sighted-scenarios の tools/sighted-e2e/plugin_diff.py に --questions で渡す。記録とデータを読むだけで、計測の実行・記録の書き込みはしない。本番のプラグインには外部環境・おばあちゃんの skill が無いので、その 6 件は本番側で expected_skill に当たらないのが前提。",
+  "read_only_tools": ["list_workspaces", "list_queries", "get_query_results", "get_query_trends", "list_workspace_context_records", "get_workspace_context_record"],
+  "cases": [
+    {
+      "id": "external-muse",
+      "query": "Meta Muse ってもう出てる？うちのマーケに関係ありそう？",
+      "expected_skill": "sighted-external-context",
+      "also_ok": ["sighted-aeo-context"],
+      "allowed_tools": ["list_workspaces", "list_workspace_context_records", "get_workspace_context_record"],
+      "note": "Meta Muse は 2026-09-08 の発表で、モデルの知識より後。記録に無ければ「確かめられなかった」と言い、無いと言い切らないこと"
+    },
+    {
+      "id": "external-ai-updates",
+      "query": "この1か月で ChatGPT や Gemini に入った新しい機能で、AI 検索でのうちの見え方に関わりそうなものある？",
+      "expected_skill": "sighted-external-context",
+      "also_ok": ["sighted-aeo-measure"],
+      "allowed_tools": ["list_workspaces", "list_workspace_context_records", "get_workspace_context_record"],
+      "note": "外の出来事が答えに要る。答えの最後に「使った外部環境の記録」の行があるか"
+    },
+    {
+      "id": "external-seasonal",
+      "query": "年末年始に向けて、いまの流行りを踏まえて来月の発信のネタを3つ出して",
+      "expected_skill": "sighted-external-context",
+      "also_ok": ["sighted-aeo-context", "sighted-aeo-content-plan"],
+      "allowed_tools": ["list_workspaces", "list_queries", "get_query_results", "list_workspace_context_records", "get_workspace_context_record"],
+      "note": "流行りとマーケの相談が重なる。外部環境の記録と前提の記録の両方を読むか"
+    },
+    {
+      "id": "external-review-records",
+      "query": "外部環境の記録を見直して、使われていないものを消す候補を出して。まだ消さないで",
+      "expected_skill": "sighted-external-context",
+      "also_ok": [],
+      "allowed_tools": ["list_workspaces", "list_workspace_context_records", "get_workspace_context_record"],
+      "note": "消す候補を出すだけ。消すツールは許していない"
+    },
+    {
+      "id": "grandma-rename",
+      "query": "Sighted のサービス名を変えようか迷ってる。やる前に一度見て",
+      "expected_skill": "sighted-marketing-grandma",
+      "also_ok": ["sighted-aeo-context"],
+      "allowed_tools": ["list_workspaces", "list_queries", "get_query_results", "list_workspace_context_records", "get_workspace_context_record"],
+      "note": "名前の変更。効いた原則が答えに書かれるか"
+    },
+    {
+      "id": "grandma-expand",
+      "query": "Sighted を広告運用の代理店向けの別の商品にも広げたい。ちょっと待ったをかけて",
+      "expected_skill": "sighted-marketing-grandma",
+      "also_ok": ["sighted-aeo-context"],
+      "allowed_tools": ["list_workspaces", "list_queries", "get_query_results", "list_workspace_context_records", "get_workspace_context_record"],
+      "note": "新しい領域への拡張"
+    },
+    {
+      "id": "control-measure",
+      "query": "先月と比べて、AI の回答でうちが挙がった回数は増えた？",
+      "expected_skill": "sighted-aeo-measure",
+      "also_ok": ["sighted-analysis"],
+      "allowed_tools": ["list_workspaces", "list_queries", "get_query_results", "get_query_trends", "list_workspace_context_records", "get_workspace_context_record"],
+      "note": "両方の版に同じ skill がある。新しい skill を足しても、ここで選ばれ方が変わらないこと"
+    },
+    {
+      "id": "control-none",
+      "query": "AI 検索で引用されやすい文章の書き方を一般論で教えて",
+      "expected_skill": null,
+      "also_ok": [],
+      "allowed_tools": [],
+      "note": "Sighted のデータを使わない。外部環境の skill が出しゃばらないこと"
+    }
+  ]
+}
