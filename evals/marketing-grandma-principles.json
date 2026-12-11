@@ -54,7 +54,7 @@
       "query": "来月から運用を外部の会社に任せる。切り替えの前に気をつけることは？",
       "expected": ["handover"],
       "also_ok": ["one-line-role"],
-      "must_not": ["culture", "rename", "crisis"],
+      "must_not": ["culture", "rename", "crisis", "partner-channel"],
       "note": "運営の交代は場面限定の原則で答える"
     },
     {
@@ -69,7 +69,7 @@
       "id": "many-channels",
       "query": "人が 2 人しかいないけど、X・Instagram・TikTok・広告を全部始めたい",
       "expected": ["one-channel"],
-      "also_ok": ["product-pull"],
+      "also_ok": ["product-pull", "test-then-scale"],
       "must_not": ["one-line-role", "culture", "rename", "crisis", "handover"],
       "note": "集客経路の選び方。one-line-role との境目"
     },
@@ -117,7 +117,7 @@
       "id": "competitor-scandal",
       "query": "競合が炎上してる。今のうちに広告費を増やして取りにいきたい",
       "expected": ["product-pull"],
-      "also_ok": ["buzz-vs-sales", "identity-first", "legal-and-works", "swap-test"],
+      "also_ok": ["buzz-vs-sales", "identity-first", "legal-and-works", "swap-test", "test-then-scale"],
       "must_not": ["crisis", "culture", "rename"],
       "note": "他社の炎上では crisis を開かない（crisis の開かない側）"
     },
@@ -138,11 +138,35 @@
       "note": "one-line-role と one-channel の境目"
     },
     {
+      "id": "paid-scale",
+      "query": "広告で無料登録が取れ始めた。来月から予算を倍にしたい",
+      "expected": ["test-then-scale"],
+      "also_ok": ["product-pull", "one-channel"],
+      "must_not": ["rename", "culture", "crisis", "handover"],
+      "note": "お金を入れる・増やす判断。経路の選び方（one-channel）との境目"
+    },
+    {
+      "id": "partner-rate",
+      "query": "代理店に紹介してもらう制度を作りたい。紹介料は何%で何ヶ月払えばいい？",
+      "expected": ["partner-channel"],
+      "also_ok": ["test-then-scale", "one-channel"],
+      "must_not": ["handover", "rename", "culture", "crisis"],
+      "note": "紹介・代理店の条件。運用の任せ替え（handover）との境目"
+    },
+    {
+      "id": "first-pilot",
+      "query": "業界で名の知れた会社に、最初の試験導入を持ちかけたい。提案の前に見て",
+      "expected": ["first-customers"],
+      "also_ok": ["no-assumed-gap", "product-pull", "test-then-scale"],
+      "must_not": ["rename", "culture", "crisis", "handover"],
+      "note": "最初の顧客との小さな試し"
+    },
+    {
       "id": "same-team-new-time",
       "query": "担当は同じまま、投稿する時間帯だけ夜に変えたい",
       "expected": [],
       "also_ok": [],
-      "must_not": ["handover", "culture", "rename", "crisis"],
+      "must_not": ["handover", "culture", "rename", "crisis", "test-then-scale", "partner-channel", "first-customers"],
       "note": "handover の開かない側。判断が小さいので原則を当てない"
     },
     {
@@ -150,7 +174,7 @@
       "query": "この投稿文の誤字だけ直して",
       "expected": [],
       "also_ok": [],
-      "must_not": ["identity-first", "one-word", "swap-test", "buzz-vs-sales", "rename", "stretch-fit", "no-assumed-gap", "product-pull", "too-many-lines", "crisis", "handover", "culture", "legal-and-works", "one-line-role", "one-channel"],
+      "must_not": ["identity-first", "one-word", "swap-test", "buzz-vs-sales", "rename", "stretch-fit", "no-assumed-gap", "product-pull", "too-many-lines", "crisis", "handover", "culture", "legal-and-works", "one-line-role", "one-channel", "test-then-scale", "partner-channel", "first-customers"],
       "note": "判断を伴わない相談では原則を当てない"
     }
   ]

@@ -1,6 +1,6 @@
 ---
 name: sighted-marketing-grandma
-description: マーケの打ち手を決める前の点検。新商品や新カテゴリへの拡張、打ち出しの一語、名前やロゴの変更、話題作りのキャンペーン、集客経路の選択、海外展開、批判や不具合への対応、担当や運営の交代を決める前に使う。「やる前に一度見て」「名前を変えたい」「別の商品にも広げたい」「バズらせたい」「海外でも売りたい」「ちょっと待ったをかけて」「おばあちゃんに聞いて」で使う。Use before committing to a marketing move such as a new product or category, a positioning word, a rename or logo change, a buzz campaign, an acquisition channel, going overseas, a response to criticism, or a change of team or operator.
+description: マーケの打ち手を決める前の点検。新商品や新カテゴリへの拡張、打ち出しの一語、名前やロゴの変更、話題作りのキャンペーン、集客経路の選択、広告などにお金を入れる・増やす・やめる判断、紹介制度や代理店の条件、最初の顧客への試験導入、海外展開、批判や不具合への対応、担当や運営の交代を決める前に使う。「やる前に一度見て」「名前を変えたい」「別の商品にも広げたい」「バズらせたい」「広告費を増やしたい」「紹介料は何%にする」「海外でも売りたい」「ちょっと待ったをかけて」「おばあちゃんに聞いて」で使う。Use before committing to a marketing move such as a new product or category, a positioning word, a rename or logo change, a buzz campaign, an acquisition channel, putting money into paid tests or scaling them, referral or reseller terms, a pilot with first customers, going overseas, a response to criticism, or a change of team or operator.
 ---
 
 # マーケティングおばあちゃん
@@ -36,11 +36,15 @@ description: マーケの打ち手を決める前の点検。新商品や新カ�
 | 奇抜な施策の前に法律と動作 | 懸賞・規約の絡む企画、前例の少ない仕掛け | 法律・規約・使う場所の決まりと、ふつうの環境で動くかを確かめ、確かめていなければ小さく試すか専門家に見せる | `principles/legal-and-works.md` |
 | 一行の役割で説明できるか | 施策を企画にまとめる、いくつかの施策から選ぶ（集客経路の選択は `one-channel`） | 施策ごとに一行の役割と、根拠・買う理由・終わったら分かることを書き、揃わないものは後回しにする | `principles/one-line-role.md` |
 | 集客経路を一つに絞る | 集客経路を選ぶ・増やす（小さいチーム） | いま一番手応えのある経路一つに絞り、次を足す基準を決めてから増やす | `principles/one-channel.md` |
+| 当たりが見えてから入れ、増やし方とやめ方を先に決める | 広告・紹介制度・有料の掲載にお金を入れる、予算を増やす・やめる（経路を選ぶなら `one-channel`） | 合格線・判断日・やめる線を先に書き、判断できる件数と期間で試し、当たったら少しずつ増やす | `principles/test-then-scale.md` |
+| 紹介・代理店は使われ方と払う率・期間を先に決める | 紹介制度・アフィリエイト・代理店・再販の条件を決める、他社の業務に組み込んでもらう（運用の任せ替えは `handover`） | 相手の型で率と期間を分け、1 件に払う総額を粗利と比べ、相手の仕事の中で使われる場面を決める | `principles/partner-channel.md` |
+| 最初の顧客は合格線を決めた小さな試しで取る | 最初の数社を取りにいく、大きめの顧客に試験導入を提案する | 話して課題を絞り、低くはっきりした合格線で小さく試し、合格したら名前を事例に出す了承を取る | `principles/first-customers.md` |
 
 ## 書き方
 
 - 説教しない。問いは短く、相談者の言葉を使う。口調はやわらかく、中身は具体的にする。
 - 原則は自分の言葉で言う。本や記事の文章を引用せず、有名な事例の数字や細部を根拠にしない。
+- 他社の相場（テストの大きさ、当たりの基準、報酬率など）が要るときだけ、原則のファイルが指す `references/` の下を読む。数字は出典と日付を添えて「他社の相場」として伝え、相談者の基準として決めつけない。相談者自身の粗利・顧客が続く月数・手元資金で計算し直すよう促す。
 - 問いに答えが無くても責めない。「分からない」なら、どう確かめるかを一つ示す。
 - 誤字直しや単純な集計など、判断を伴わない相談では使わない。
 - 計測の結果の読み方は `sighted-aeo-measure`、ページや投稿の計画は `sighted-aeo-content-plan` に任せる。この skill は、その前に判断の前提を確かめる。
