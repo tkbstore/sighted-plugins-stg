@@ -132,13 +132,16 @@ Sighted の画面を案内するときに使う完全な URL。**本番に変わ
 
 ## 7. クエリの管理（追加・変更・削除）
 
-- 対象のクエリを探すには `list_queries(workspace_id)` を使う。`limit`・`offset`・`is_active`・`platform_id`・`search` で絞れる（既定 20・最大 100 件、`has_more` が `true` なら次ページ）。返る `id` をそのまま `get_query_results`・`update_query` の `query_id`、`run_queries`・`preview_delete_queries`・`delete_queries` の `query_ids` に使う。
+- 対象のクエリを探すには `list_queries(workspace_id)` を使う。`limit`・`offset`・`is_active`・`platform_id`・`search` で絞れる（既定 20・最大 100 件、`has_more` が `true` なら次ページ）。返る `id` をそのまま `get_query_results` の `query_id`、`update_queries` の各項目の `query_id`、`run_queries`・`preview_delete_queries`・`delete_queries` の `query_ids` に使う。
 - `create_queries(workspace_id, queries)` で質問を最大 10 件まとめて追加する。各項目は `query`（256 字まで）、`platform_ids`（`list_platforms` のエンジンの ID を 1 つ以上）、任意の `memo`（500 字まで）と `schedule`。`schedule` は `days`（1・3・7・30）、`weekdays`（ISO の曜日。月曜 1〜日曜 7）、`month_day`（1〜31。その日が無い月は飛ばす）のどれか 1 つ。`schedule` を付けないと 3 日ごとで、初回は追加の 3 日後（JST）。
 - 呼ぶのは、追加する質問の一覧（項目ごとの頻度とエンジン）を見せ、利用者がその一覧の追加をはっきり頼んだときだけ。Sighted への接続は OK ではない。1 件でも誤りがあれば 1 件も追加されず、エラーに `item_index`（0 始まり）と、分かれば `field` が付く。
 - 追加しただけでは実行されない。追加自体にクレジットは使わないが、その後の定期実行には通常どおりクレジットを使う。失敗や応答が無いときも自動で再送しない（同じ質問のクエリが重複して作られる）。まず `list_queries` で何が追加されたかを確かめる。
 - **質問の本文は追加後は変えられない**（MCP でも Sighted の画面でも）。変えたいときは新しく `create_queries` で作る。
-- **メモ・頻度は追加後は MCP からは変えられない**。変えたいときは Sighted のクエリ画面で変更してもらう。
-- `update_query(workspace_id, query_id, patch)` で、対象プラットフォームの有効・無効（`patch.platforms`）とクエリ全体の停止・再開（`patch.is_active`）だけを変える。停止しても予約済みの実行は取り消されず、次回実行日・停止理由は変わらない。有効なプラットフォームが0になる変更と、有効なプラットフォームの無いクエリの再開はできない。同じ設定への変更は `changed: false` で何も変わらない。設定の変更自体にクレジットは使わない。
+- `update_queries(workspace_id, items)` で、1 つの WS のクエリの設定を最大 10 件まとめて変える。各項目は `query_id`（重複なし）と `patch`。`patch` には、停止・再開（`is_active`）、エンジンの有効・無効（`platforms`。変えるものだけを `platform_id` と `is_active` の組で渡す）、メモ（`memo`。500 字まで。空文字で消える。Sighted の画面で編集できるのは 200 字までなので、超えるときは伝える）、頻度（`schedule`。形は `create_queries` と同じ）のうち、変えるものだけを 1 つ以上入れる。
+- 呼ぶのは、変える質問と変更の内容の一覧をすべて見せ、利用者がその変更をはっきり頼むか OK したときだけ。Sighted への接続は OK ではない。頻度は今の値（`list_queries` で分かる）と並べて見せ、回数が増えるなら、その後の定期実行で使うクレジットも増えることを伝える。今のメモは `list_queries` では見えないので、書き換えると元の内容が消えることを伝える。
+- 全件が変わるか、1 件も変わらないかのどちらか。失敗や応答が無いときも自動で再送しない。まず `list_queries` で今の設定を確かめ（メモは Sighted のクエリ画面の「編集」で見てもらう）、結果を伝えて、変わっていない分をやり直すかを利用者に聞く。
+- 頻度を変えると、次回実行日は変えた日（JST）から数え直す。`days` はその日数の後、`weekdays`・`month_day` は変えた日より後で最初に当たる日。同じ頻度を送っても変わらない。変えた後は、結果の `schedule_outlook`（次の 3 回の予定日と、月のおよその回数）を伝える。停止中のクエリにも予定日は返るが、再開するまで定期実行はされない。
+- 停止しても予約済みの実行は取り消されない。停止・再開だけでは次回実行日は変わらず、停止理由は再開や頻度の変更をしても残る。有効なプラットフォームが0になる変更と、有効なプラットフォームの無いクエリの再開はできない。同じ設定への変更は `changed: false` で何も変わらない。設定の変更自体にクレジットは使わない。
 - 削除は二段階で、最大 10 件をまとめて扱う。まず `preview_delete_queries(workspace_id, query_ids)` を呼び、クエリごとの質問と設定、削除する回答・引用・集計などの件数（0件も含む）、合計、削除後も残る記録、復元できないことを**利用者に見せて、一覧をすべて削除してよいか聞いて返事を待つ**（5 章の実行前確認と同じ扱い。推測で進めず、同じ応答の中で `delete_queries` を呼ばない）。利用者がはっきり OK したら、同じ `query_ids` と、その結果の一覧全体で 1 つの `confirmation_token`、`confirmed: true` を付けて `delete_queries(workspace_id, query_ids, confirmation_token, confirmed)` を呼ぶ。一部だけ OK されたら、OK されたクエリだけで preview からやり直す。
 - 全件が削除されるか、1 件も削除されないかのどちらか。対象や設定・件数が preview の時点から変わっていると（新しい回答が保存されたときも）`confirmation_invalid`・`confirmation_stale` になる（8 章）。そのときは新しく `preview_delete_queries` から確認を取り直す。自動で呼び直さない。実行中のクエリも削除できるが、その実行は取り消されない。削除したクエリと回答・引用・集計は復元できない。実行・課金の記録と変更の記録は残る。
 
@@ -155,12 +158,13 @@ Sighted の画面を案内するときに使う完全な URL。**本番に変わ
 | `legal_consent_check_unavailable` | 一時的に確かめられない | 時間を置いてやり直す。同意し直しは求めない |
 | `connection_selection_required` | 同じ種類の接続が複数ある | 2 章の 5 |
 | `not_found`、`workspace not found`・`query not found` で始まる文、`connection_not_accessible` | ID が違うか、使えない（クエリの管理・実行のツールは `not_found` で、WS とクエリのどちらが無いかを区別しない） | `list_workspaces`・`list_queries`・`list_connections` などで ID を確かめ直す |
-| `invalid_input` | 引数の形が違う（一括の追加では `item_index`・`field` で項目が分かる） | 示された項目を直し、直した内容を利用者に見せてから呼び直す。値を推測で埋めない |
+| `invalid_input` | 引数の形が違う（一括の追加では `item_index`・`field` で項目が分かる。一括の変更では、どの項目かは示されない） | 示された項目（無ければ渡した全項目を見直して）を直し、直した一覧を利用者に見せ、OK をもらってから呼び直す。値を推測で埋めない |
 | `invalid_platform` | 指定したエンジンが無い・終了した・まだ使えない | `list_platforms` で使えるエンジンを確かめ、利用者に選び直してもらう |
 | `rate_limited`（`retry_after` 付き） | `run_queries`・`create_queries` の呼び出しが短い時間に集中した（利用者ごと・ツールごと1分10回。件数ではなく呼び出しの回数で数える） | 示された `retry_after` 秒だけ待ってからやり直す。すぐに繰り返し呼び直さない |
 | `rate_limit_unavailable` | 回数を一時的に確かめられない | 時間を置いてやり直す |
 | `confirmation_invalid`・`confirmation_stale` | 削除の確認内容（対象・設定・件数）が `preview_delete_queries` の時点から変わった | 新しく `preview_delete_queries` を呼び直し、利用者に見せて確認を取り直す（7 章）。削除は実行しない |
-| `last_platform_required` | 対象プラットフォームが全部無効になる変更、または有効なプラットフォームが無いクエリの再開 | 有効にするプラットフォームを1つ以上残すか指定してもらう |
+| `memo_schedule_unavailable` | この環境では、MCP からのメモ・頻度の変更がまだ始まっていない（一緒に頼んだ停止・再開やエンジンの変更も、1 件も変わっていない） | メモ・頻度は Sighted のクエリ画面の「編集」で変えてもらう。残りの変更だけで呼び直すなら、その一覧を見せて OK を取ってから |
+| `last_platform_required` | 対象プラットフォームが全部無効になる変更、または有効なプラットフォームが無いクエリの再開（一括の変更では、どのクエリかは示されない） | 有効にするプラットフォームを1つ以上残すか指定してもらう |
 | `no_active_platform`（`run_queries` の項目の `error_code`）、`no active platform` を含む文 | クエリに有効なエンジンが無い | Sighted のクエリ画面でエンジンを有効にしてもらう |
 | `run_conflict` | 同じ WS への別の変更と重なり、実行を始められなかった（何も始まらず、課金もされていない） | 少し置いてから、新しい見積もりと OK でやり直す（5 章）。自動で呼び直さない |
 | `workspace_settlement_pending` | WS を復元した直後で、前の実行の返金の処理が終わっていない | 時間を置いてからやり直すよう伝える。新しい実行は始まっていない |
@@ -189,6 +193,5 @@ Meta 広告のデータ（`meta_ads_daily_stats`・`meta_ads_by_ad`、`get_metri
 
 - WS の作成、連携（GSC・GA4・Meta）の追加
 - クエリの本文の変更（Sighted の画面でも変えられない。変えたいときは新しく作る）
-- クエリのメモ・頻度の変更、まとめて管理する操作（7 章の4ツールでできるのは追加・プラットフォームの有効無効・停止再開・削除だけ。メモ・頻度は Sighted の画面で変更できる）
 - クレジットの購入、プランの変更
 - 同意していない WS・連携先のデータや、YouTube のデータの取得
