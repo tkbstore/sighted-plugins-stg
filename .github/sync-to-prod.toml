@@ -7,7 +7,10 @@ sources = ["skills-src"]
 # 置き換えたあとに残っていたら止める語（大文字小文字を区別しない正規表現）
 # 一括のクエリのツールの名前（run_queries・create_queries・preview_delete_queries・delete_queries）は、
 # 本番のサーバーにも 2026-12-04 の配備（Sighted 本体 23da064c から作った本番のイメージ、PR #851）で入ったので外した。
-leftover = "stg|ステージング|staging"
+# update_queries（旧 update_query の置き換え。Sighted 本体の PR #1038）は、まだ本番のサーバーに無い（2026-12-25 時点）。
+# 先に prod へ移すと、本番で呼べない名前を案内する。本番に配備する日に外し、prod のプラグインも同じ日に出す。
+# この語がある間は、skills-src のほかの変更も prod へ移せない。
+leftover = "stg|ステージング|staging|update_queries"
 
 # prod で版を上げるファイル（Claude 用と Codex 用。上げる前に両方の版が同じことを確かめる）
 version_files = [
